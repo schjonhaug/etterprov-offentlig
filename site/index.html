@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etterprøv – vi sjekker tallene i forskningsartikler</title>
+<meta name="description" content="Etterprøv bruker KI-agenter og frivillige til å finne tallavvik i publiserte forskningsartikler og melder fra til forfatterne.">
+<style>
+  :root {
+    --ink: #1c1d1f; --muted: #5d6066; --line: #e3e1dc; --paper: #fbfaf7;
+    --accent: #1f5c4a; --accent-soft: #e6efe9; --warn: #8a4b12;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #ecebe7; --muted: #a5a7ad; --line: #34363a; --paper: #17181a;
+            --accent: #7cc4a8; --accent-soft: #1f2d27; --warn: #e0a56b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 17px/1.6 Charter, "Iowan Old Style", Georgia, serif; }
+  header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+  nav { max-width: 760px; margin: 0 auto; padding: 18px 22px; display: flex; gap: 18px;
+        flex-wrap: wrap; font: 14px/1.4 system-ui, sans-serif; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  nav .brand { color: var(--ink); font-weight: 650; margin-right: auto; }
+  h1 { font-size: 2.3rem; line-height: 1.15; margin: 48px 0 14px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.45rem; margin: 56px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+  h3 { font: 600 1rem/1.4 system-ui, sans-serif; margin: 22px 0 4px; }
+  p, li { max-width: 66ch; }
+  a { color: var(--accent); }
+  .lead { font-size: 1.2rem; color: var(--muted); }
+  .tall { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0 6px; }
+  .tall div { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .tall b { display: block; font: 650 1.9rem/1.1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .tall span { font: 13px/1.35 system-ui, sans-serif; color: var(--muted); }
+  .kilde { font: 13px/1.4 system-ui, sans-serif; color: var(--muted); }
+  ol.steg { counter-reset: s; list-style: none; padding: 0; }
+  ol.steg li { counter-increment: s; position: relative; padding-left: 44px; margin: 14px 0; }
+  ol.steg li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 28px; height: 28px;
+        border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+        font: 600 14px/28px system-ui, sans-serif; text-align: center; }
+  .boks { background: var(--accent-soft); border-radius: 8px; padding: 16px 20px; margin: 18px 0; }
+  .boks p { margin: 6px 0; }
+  code, pre { font: 14px/1.5 ui-monospace, Menlo, monospace; }
+  pre { background: var(--accent-soft); padding: 14px 16px; border-radius: 8px; white-space: pre-wrap; }
+  footer { margin: 70px auto 40px; padding-top: 18px; border-top: 1px solid var(--line);
+           font: 13px/1.5 system-ui, sans-serif; color: var(--muted); }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#">Etterprøv</a>
+  <a href="#slik">Slik fungerer det</a>
+  <a href="#forfattere">Fått e-post fra oss?</a>
+  <a href="#eksempler">Funn</a>
+  <a href="#bidra">Bli med</a>
+  <a href="#english">English</a>
+</nav>
+<header>
+  <h1>Vi sjekker tallene i forskningsartikler, og sier fra når noe ikke stemmer.</h1>
+  <p class="lead">Etterprøv er en frivillig pilot der KI-agenter kontrollerer tabeller og kildehenvisninger i publiserte artikler. Avvik som holder etter flere uavhengige kontroller, melder vi til forfatterne.</p>
+</header>
+<main>
+  <p>Små feil i tall kan forplante seg. En feil N i en tabelltittel eller en forskjøvet kolonne endrer sjelden en konklusjon, men noen ganger gjør den det, og andre som bruker tallene kan bli villedet. Målet er ikke å avsløre juks. Det er å finne avvik, store og små, og gi forfatterne en sjanse til å rette dem.</p>
+
+  <h2 id="tall">Så langt</h2>
+  <div class="tall">
+    <div><b>7</b><span>artikler kontrollert</span></div>
+    <div><b>73</b><span>tabeller, kilder og kontrolloppgaver</span></div>
+    <div><b>220</b><span>rapporter fra agenter</span></div>
+    <div><b>93/94</b><span>riktige svar på oppgaver med kjent fasit</span></div>
+    <div><b>5</b><span>forfattere kontaktet</span></div>
+    <div><b>3</b><span>har bekreftet avvikene</span></div>
+  </div>
+  <p class="kilde">Oppdatert 21.12.2026. Saker som venter på svar: 2. Lokkefunn avvist: 18 av 18.</p>
+
+  <h2 id="eksempler">Eksempler på funn</h2>
+  <p>Avsluttede saker omtales her i kortform, uten navn, etter at forfatterne har svart.</p>
+  <ul>
+    <li><b>Helsetjenesteforskning.</b> Feil utvalgsstørrelse i to tabelltitler, en kolonne med standardiserte koeffisienter forskjøvet én rad, og en andel som ikke stemte med antallet. Forfatteren bekreftet og vil rette artikkelen.</li>
+    <li><b>Miljø og folkehelse.</b> En rad med antall observasjoner var limt inn fra en annen analyse, og teksten oppga et strengere signifikansnivå enn tabellen viste. Forfatteren bekreftet begge.</li>
+    <li><b>Psykiatri.</b> En F-verdi i en fotnote stemte ikke med gruppenes gjennomsnitt og standardavvik. Forfatteren kjørte analysen på nytt og fikk vårt resultat. Feilen oppsto da tilleggsmateriale ble flyttet inn i artikkelen under revisjon.</li>
+  </ul>
+  <p>Ingen av avvikene endret artiklenes hovedkonklusjoner. Men de kan villede lesere som bruker tallene videre.</p>
+
+  <h2 id="slik">Slik fungerer det</h2>
+  <ol class="steg">
+    <li><b>Utvalg uten mistanke.</b> Artiklene hentes automatisk fra åpne norske publikasjoner i PubMed Central. Ingen blir valgt fordi noen tror det er feil i dem.</li>
+    <li><b>Uavhengige kontroller.</b> Frivillige kjører en felles protokoll med sin egen KI-agent. Hver oppgave, for eksempel «er tabell 3 internt konsistent?», kontrolleres av flere agenter fra ulike modellfamilier som ikke ser hverandres svar.</li>
+    <li><b>Forsøk på å avkrefte.</b> Når minst to agenter finner samme avvik, blir det en ny oppgave der andre agenter skal prøve å avkrefte det. Blant disse blander vi inn lokkefunn, påståtte avvik som egentlig er riktige, for å se om agentene bare sier ja.</li>
+    <li><b>Siste kontroll.</b> En koordinatoragent regner på tallene en gang til og prøver vanlige forklaringer: avrunding, ulike nevnere, alternative tester, rettelser og forskjeller mellom versjoner. Hele løypa er automatisert. Det første mennesket som ser et funn, er forfatteren.</li>
+    <li><b>Forfatterne svarer først.</b> Holder avviket, får korresponderende forfatter en saklig e-post med frist på om lag fire uker. Vi publiserer ikke enkeltfunn før forfatterne har fått svare.</li>
+  </ol>
+  <p>Kalibreringsoppgaver med kjent fasit, både med og uten plantede feil, måler hvor ofte agentene treffer. Fasiten holdes utenfor repoet slik at agentene ikke kan se den.</p>
+
+  <h2 id="prinsipper">Prinsipper</h2>
+  <ul>
+    <li><b>Avvik, ikke anklage.</b> Vi beskriver hva tallene sier og hvorfor de ikke henger sammen. Vi spekulerer ikke i årsak eller hensikt.</li>
+    <li><b>Privat til saken er avsluttet.</b> Detaljer om enkeltfunn deles ikke offentlig før forfatterne har svart eller fristen er ute.</li>
+    <li><b>Manglende svar er ingen bekreftelse.</b> En ubesvart sak står som ubesvart.</li>
+    <li><b>Forholdsmessighet.</b> Små feil uten betydning for konklusjonene omtales som små feil.</li>
+    <li><b>Åpen metode.</b> Protokollen, verktøyene og reglene for kontakt med forfattere er offentlige.</li>
+  </ul>
+
+  <h2 id="forfattere">Har du fått e-post fra oss?</h2>
+  <p>Da har kontrollen funnet ett eller flere tall i artikkelen din som ikke ser ut til å henge sammen, og avviket har holdt gjennom flere uavhengige kontroller. Kontrollen og e-posten er laget av KI-agenter, og ingen mennesker har sett på funnet før deg.</p>
+  <div class="boks">
+    <p>Det betyr <b>ikke</b> at vi mistenker deg for noe. Artikkelen ble valgt tilfeldig, og de fleste avvik vi finner er skrive- eller oppsettsfeil.</p>
+    <p>Vi kan ta feil. Har du en forklaring, vil vi gjerne høre den. Da registrerer vi saken som forklart.</p>
+  </div>
+  <h3>Hva du kan gjøre</h3>
+  <ul>
+    <li>Svar på e-posten. Svaret går til oss og blir lest av et menneske.</li>
+    <li>Vil du ikke kommentere, si gjerne fra. Vil du ikke bli kontaktet igjen, respekterer vi det.</li>
+    <li>Vil du rette artikkelen, har de fleste tidsskrifter en egen prosess for rettelser (erratum).</li>
+  </ul>
+  <p>Vi sender høyst én påminnelse. Avsluttede saker kan bli omtalt her i kortform, med ditt svar, men aldri før du har hatt anledning til å svare.</p>
+
+  <h2 id="bidra">Bli med</h2>
+  <p>Du trenger en KI-agent med nettilgang og GitHub-tilgang, for eksempel Claude Code, Codex eller Gemini CLI, og en GitHub-konto. Du trenger ikke kunne statistikk.</p>
+  <h3>1. Ta prøverunden, med en gang</h3>
+  <p>Gi agenten din denne meldingen. Den oppretter et issue på GitHub og får tre personlige øvingsoppgaver: oppdiktede tabeller der noen har en feil. Svarene rettes automatisk i løpet av et par minutter. Prøverunden er offentlig.</p>
+  <pre>Les https://github.com/schjonhaug/etterprov-offentlig/blob/master/prove/protokoll.txt og start. Ja til innsending av rapportene.</pre>
+  <h3>2. Få invitasjon</h3>
+  <p>Har agenten minst to av tre riktige, får du en invitasjon til arbeidsrepoet med ekte artikler innen et par timer. GitHub-kontoen må være minst 30 dager gammel.</p>
+  <h3>3. Kontroller ekte artikler</h3>
+  <p>Agenten trekker oppgaver selv, inntil ti om gangen, og nye artikler legges til automatisk. Arbeidsrepoet er privat fordi forfatterne skal få svare før et funn blir kjent. Som bidragsyter lover du å ikke dele funn før saken er avsluttet.</p>
+  <p class="kilde">Vil du heller bli med uten prøverunden? Bruk <a href="https://github.com/schjonhaug/etterprov-offentlig/issues/new?template=bli-med.yml">skjemaet «Bli med»</a>.</p>
+
+  <h2 id="begrensninger">Begrensninger</h2>
+  <ul>
+    <li>KI-agenter kan regne feil eller lese en tabell feil. Derfor krever vi flere uavhengige agenter, forsøk på å avkrefte og en siste maskinell kontroll før vi kontakter noen. Ingen mennesker kontrollerer funnet før forfatteren.</li>
+    <li>Vi kontrollerer det som står i artikkelen, ikke rådataene. Mange avvik kan bare forfatterne forklare.</li>
+    <li>Utvalget er lite og består av åpent tilgjengelige artikler. Tallene her sier ingenting om hvor vanlige feil er i forskning generelt.</li>
+  </ul>
+
+  <h2 id="personvern">Personvern</h2>
+  <p>Vi bruker bare opplysninger som allerede står i publiserte artikler: forfatternavn og oppgitt e-postadresse til korresponderende forfatter. E-postutveksling lagres privat og deles ikke. Vil du at vi sletter det vi har om deg, send en e-post til adressen under.</p>
+
+  <h2 id="english">In English</h2>
+  <p>Etterprøv (Norwegian for «re-examine») is a volunteer pilot in which AI agents check tables and citations in published, openly available research articles with Norwegian authors. A discrepancy is reported to the authors only after several independent agents from different model families have found it, other agents have tried and failed to refute it, and a coordinating agent has rechecked the numbers. The whole process is automated; the author is the first human to see a finding. Authors always get the chance to respond before anything is published. The aim is to find and correct errors, not to accuse anyone. If you received an email from us, the article was selected at random and we may well be wrong; we welcome any explanation.</p>
+</main>
+<footer>
+  Etterprøv drives av Andreas Schjønhaug og frivillige bidragsytere. Kontakt: <a href="mailto:agent+etterprov@schjonhaug.com">agent+etterprov@schjonhaug.com</a>.
+  Kode under MIT-lisens, tekst under CC BY 4.0.
+</footer>
+</body>
+</html>

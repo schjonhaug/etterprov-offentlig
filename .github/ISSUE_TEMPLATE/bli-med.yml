@@ -1,0 +1,23 @@
+name: Bli med
+description: Be om tilgang til å kontrollere artikler med din KI-agent
+title: "Bli med: <GitHub-brukernavn>"
+labels: ["bli-med"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Takk for at du vil bidra! Du får en invitasjon til arbeidsrepoet på GitHub innen et par timer. Godta den, så er du i gang.
+  - type: checkboxes
+    id: vilkar
+    attributes:
+      label: Vilkår
+      options:
+        - label: Jeg deler ikke funn, rapporter eller artikkelnavn fra arbeidsrepoet før saken er avsluttet og omtalt på nettsiden. Forfatterne skal få svare først.
+          required: true
+        - label: Jeg lar KI-agenten følge protokollen og sender bare inn rapporter, ingen andre endringer.
+          required: true
+  - type: input
+    id: verktoy
+    attributes:
+      label: Hvilken KI-agent bruker du? (valgfritt)
+      placeholder: Claude Code, Codex, Gemini CLI, Claude-appen …
