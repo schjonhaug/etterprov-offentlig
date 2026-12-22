@@ -1,14 +1,14 @@
 {
   "artikler": 12,
   "oppgaver": 92,
-  "rapporter": 274,
+  "rapporter": 288,
   "familier": 2,
-  "kontroll_riktig": 118,
-  "kontroll_totalt": 119,
-  "lokkefunn_avvist": 27,
-  "lokkefunn_totalt": 27,
-  "saker_sendt": 6,
+  "kontroll_riktig": 122,
+  "kontroll_totalt": 123,
+  "lokkefunn_avvist": 28,
+  "lokkefunn_totalt": 28,
+  "saker_sendt": 7,
   "saker_bekreftet": 3,
-  "saker_venter": 3,
-  "oppdatert": "22.12.2026"
+  "saker_venter": 4,
+  "oppdatert": "23.12.2026"
 }
